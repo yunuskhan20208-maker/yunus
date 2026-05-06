@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechUhat - Checkout</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+  <div class="max-w-6xl mx-auto p-6">
+    <div class="grid md:grid-cols-2 gap-10">
+      <!-- Order Summary -->
+      <div>
+        <h2 class="text-2xl font-semibold mb-6">Order Summary</h2>
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-700">
+          <div class="flex gap-6">
+            <img src="https://picsum.photos/120/80" class="rounded-2xl" alt="">
+            <div class="flex-1">
+              <h3 class="font-semibold text-lg">Advanced React & Next.js Mastery</h3>
+              <p class="text-slate-400 text-sm mt-1">12 weeks • Certificate included</p>
+              <div class="mt-6 flex justify-between text-xl font-bold">
+                <span>₹499</span>
+                <span class="line-through text-slate-500">₹999</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Form -->
+      <div>
+        <h2 class="text-2xl font-semibold mb-6">Payment Details</h2>
+        <div class="bg-slate-900 rounded-3xl p-8 border border-slate-700">
+          <div class="space-y-6">
+            <div>
+              <label class="text-sm text-slate-400">Card Number</label>
+              <input type="text" placeholder="4242 4242 4242 4242" 
+                     class="w-full mt-2 px-5 py-4 bg-slate-800 rounded-2xl border border-slate-700 focus:border-blue-500">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-6">
+              <div>
+                <label class="text-sm text-slate-400">Expiry Date</label>
+                <input type="text" placeholder="MM/YY" class="w-full mt-2 px-5 py-4 bg-slate-800 rounded-2xl border border-slate-700">
+              </div>
+              <div>
+                <label class="text-sm text-slate-400">CVV</label>
+                <input type="text" placeholder="123" class="w-full mt-2 px-5 py-4 bg-slate-800 rounded-2xl border border-slate-700">
+              </div>
+            </div>
+
+            <button onclick="completePurchase()" 
+                    class="w-full py-5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-2xl font-semibold text-xl mt-6">
+              Pay ₹499 Securely
+            </button>
+
+            <div class="text-center text-xs text-slate-500 flex items-center justify-center gap-4">
+              <i class="fa-solid fa-lock"></i>
+              <span>Secured by Razorpay • SSL Encrypted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  function completePurchase() {
+  console.log("BUTTON CLICKED"); 
+
+  localStorage.setItem("coursePurchased", "Advanced React & Next.js");
+
+  alert("🎉 Payment Successful!");
+  window.location.href = "dashboard.html";
+}
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>TechUhat - Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Icons -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    .academic-bg{
+      background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+    }
+  </style>
+</head>
+
+<body class="academic-bg text-white min-h-screen">
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center p-6 border-b border-slate-800">
+
+    <h1 class="text-2xl font-bold">
+      TechUhat
+    </h1>
+
+    <div class="flex items-center gap-4">
+
+      <!-- Theme Toggle -->
+      <button
+        id="themeToggle"
+        onclick="toggleTheme()"
+        class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg">
+
+        🌙
+
+      </button>
+
+      <!-- User Email -->
+      <span
+        id="userEmail"
+        class="text-slate-400 text-sm">
+      </span>
+<button
+  onclick="openProfile()"
+  class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg">
+
+  Profile
+
+</button>
+      <!-- Logout -->
+      <button
+        onclick="logout()"
+        class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg">
+
+        Logout
+
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- Main -->
+  <main class="max-w-7xl mx-auto p-6">
+
+    <!-- Welcome -->
+    <section class="mb-10">
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+
+        <div>
+
+          <h2 class="text-3xl font-semibold">
+            Welcome 👋
+          </h2>
+
+          <p class="text-slate-400 mt-2">
+            Continue your learning journey
+          </p>
+
+        </div>
+
+        <!-- Search -->
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search courses..."
+          class="bg-slate-900 border border-slate-700 px-4 py-3 rounded-xl outline-none focus:border-blue-500 w-full md:w-80"
+        />
+
+      </div>
+
+    </section>
+
+    <!-- Stats -->
+    <section class="grid md:grid-cols-3 gap-6 mb-10">
+
+      <!-- Courses -->
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+
+        <p class="text-slate-400 text-sm">
+          Courses Enrolled
+        </p>
+
+        <h3
+          id="courseCount"
+          class="text-2xl font-bold mt-2">
+
+          0
+
+        </h3>
+
+      </div>
+
+      <!-- Progress -->
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+
+        <p class="text-slate-400 text-sm">
+          Progress
+        </p>
+
+        <h3
+          id="progressValue"
+          class="text-2xl font-bold mt-2">
+
+          0%
+
+        </h3>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-700 h-3 rounded-full mt-4">
+
+          <div
+            id="progressBar"
+            class="bg-green-500 h-3 rounded-full transition-all duration-500"
+            style="width: 0%">
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Certificates -->
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+
+        <p class="text-slate-400 text-sm">
+          Certificates
+        </p>
+
+        <h3
+          id="certificateCount"
+          class="text-2xl font-bold mt-2">
+
+          0
+
+        </h3>
+
+        <button
+          id="certificateBtn"
+          onclick="downloadCertificate()"
+          class="hidden mt-4 bg-yellow-500 hover:bg-yellow-600 text-black px-4 py-2 rounded-lg">
+
+          Download Certificate
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Courses -->
+    <section>
+
+      <h2 class="text-2xl font-semibold mb-6">
+        My Courses
+      </h2>
+
+      <!-- Courses Container -->
+      <div
+        id="coursesContainer"
+        class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      </div>
+
+      <!-- Empty -->
+      <div
+        id="emptyState"
+        class="hidden text-center text-slate-500 mt-10">
+
+        <i class="fa-solid fa-book text-5xl mb-4"></i>
+
+        <p>No courses available</p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- JS -->
+  <script>
+
+    // 🔒 Protect Page
+    const email =
+      localStorage.getItem("userEmail");
+
+    if (!email) {
+
+      window.location.href = "login.html";
+
+    }
+
+    // 👤 Show Email
+    document.getElementById("userEmail")
+      .innerText = email;
+
+    // 📚 Demo Courses
+    const demoCourses = [
+      { id: 1, name: "React Mastery" },
+      { id: 2, name: "JavaScript Pro" },
+      { id: 3, name: "Python Basics" },
+      { id: 4, name: "Node.js Backend" },
+      { id: 5, name: "MongoDB Database" },
+      { id: 6, name: "HTML & CSS Bootcamp" },
+      { id: 7, name: "Tailwind CSS Mastery" },
+      { id: 8, name: "Full Stack Web Development" },
+      { id: 9, name: "Data Structures & Algorithms" }
+    ];
+
+    // 💾 Save Courses
+    localStorage.setItem(
+      "courses",
+      JSON.stringify(demoCourses)
+    );
+
+    // 📦 Load Courses
+    const courses =
+      JSON.parse(localStorage.getItem("courses")) || [];
+
+    // 📍 Elements
+    const container =
+      document.getElementById("coursesContainer");
+
+    const emptyState =
+      document.getElementById("emptyState");
+
+    const courseCount =
+      document.getElementById("courseCount");
+
+    // 📊 Progress
+    const progress =
+      localStorage.getItem("progress") || 0;
+
+    document.getElementById("progressValue")
+      .innerText = progress + "%";
+
+    document.getElementById("progressBar")
+      .style.width = progress + "%";
+
+    // 📈 Course Count
+    courseCount.innerText = courses.length;
+
+    // 🏆 Certificate Unlock
+    const certificateCount =
+      document.getElementById("certificateCount");
+
+    const certificateBtn =
+      document.getElementById("certificateBtn");
+
+    if (progress >= 100) {
+
+      certificateCount.innerText = "1";
+
+      certificateBtn.classList.remove("hidden");
+
+    }
+
+    // 🎓 Render Courses
+    function renderCourses(courseArray) {
+
+      if (courseArray.length > 0) {
+
+        container.innerHTML = "";
+
+        courseArray.forEach((course) => {
+
+          container.innerHTML += `
+
+            <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700 hover:border-blue-500 transition">
+
+              <div class="flex items-center justify-between">
+
+                <h3 class="text-xl font-semibold">
+                  ${course.name}
+                </h3>
+
+                <span class="text-xs bg-blue-600 px-3 py-1 rounded-full">
+                  PRO
+                </span>
+
+              </div>
+
+              <p class="text-slate-400 text-sm mt-3">
+                Beginner to Advanced Course
+              </p>
+
+              <button
+                onclick="openCourse('${course.name}')"
+                class="mt-6 w-full py-3 bg-blue-600 hover:bg-blue-700 rounded-xl">
+
+                Continue Learning
+
+              </button>
+
+            </div>
+
+          `;
+        });
+
+      } else {
+
+        container.innerHTML = `
+          <p class="text-slate-500">
+            No courses found
+          </p>
+        `;
+      }
+    }
+
+    // 🚀 Initial Render
+    renderCourses(courses);
+
+    // 🔍 Search Courses
+    document.getElementById("searchInput")
+      .addEventListener("input", function () {
+
+        const value =
+          this.value.toLowerCase();
+
+        const filteredCourses =
+          courses.filter((course) =>
+            course.name.toLowerCase().includes(value)
+          );
+
+        renderCourses(filteredCourses);
+
+      });
+
+    // ▶ Open Course
+    function openCourse(courseName) {
+
+      localStorage.setItem(
+        "selectedCourse",
+        courseName
+      );
+
+      window.location.href = "player.html";
+    }
+// 👤 Open Profile
+function openProfile() {
+
+  window.location.href =
+    "profile.html";
+
+}
+    // 🔓 Logout
+    function logout() {
+
+      localStorage.clear();
+
+      window.location.href = "login.html";
+    }
+
+    // 📥 Download Certificate
+    function downloadCertificate() {
+
+      const user =
+        localStorage.getItem("userEmail");
+
+      const certificateText = `
+================================
+
+      TECHUHAT CERTIFICATE
+
+================================
+
+This certifies that
+
+${user}
+
+has successfully completed
+the course on TechUhat.
+
+Congratulations 🎉
+
+================================
+`;
+
+      const blob = new Blob(
+        [certificateText],
+        { type: "text/plain" }
+      );
+
+      const link =
+        document.createElement("a");
+
+      link.href =
+        URL.createObjectURL(blob);
+
+      link.download =
+        "TechUhat-Certificate.txt";
+
+      link.click();
+    }
+
+    // 🌙 Theme Toggle
+    const savedTheme =
+      localStorage.getItem("theme");
+
+    if (savedTheme === "light") {
+
+      document.body.classList.remove(
+        "academic-bg",
+        "text-white"
+      );
+
+      document.body.classList.add(
+        "bg-white",
+        "text-black"
+      );
+
+      document.getElementById("themeToggle")
+        .innerText = "☀️";
+    }
+
+    // 🔄 Toggle Theme
+    function toggleTheme() {
+
+      const body = document.body;
+
+      if (body.classList.contains("academic-bg")) {
+
+        body.classList.remove(
+          "academic-bg",
+          "text-white"
+        );
+
+        body.classList.add(
+          "bg-white",
+          "text-black"
+        );
+
+        localStorage.setItem(
+          "theme",
+          "light"
+        );
+
+        document.getElementById("themeToggle")
+          .innerText = "☀️";
+
+      } else {
+
+        body.classList.remove(
+          "bg-white",
+          "text-black"
+        );
+
+        body.classList.add(
+          "academic-bg",
+          "text-white"
+        );
+
+        localStorage.setItem(
+          "theme",
+          "dark"
+        );
+
+        document.getElementById("themeToggle")
+          .innerText = "🌙";
+      }
+    }
+
+  </script>
+
+</body>
+</html>

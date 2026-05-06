@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>TechUhat - Player</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-950 text-white min-h-screen">
+
+  <!-- Navbar -->
+  <div class="flex justify-between items-center p-4 border-b border-slate-800">
+
+    <h1 id="courseTitle"
+      class="text-2xl font-bold">
+
+      TechUhat Player
+
+    </h1>
+
+    <button onclick="goBack()"
+      class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg">
+
+      ← Back
+
+    </button>
+
+  </div>
+
+  <!-- Main -->
+  <div class="grid md:grid-cols-3 gap-6 p-6">
+
+    <!-- Video Section -->
+    <div class="md:col-span-2">
+
+      <iframe
+        id="videoPlayer"
+        class="w-full aspect-video rounded-2xl"
+        src=""
+        frameborder="0"
+        allowfullscreen>
+      </iframe>
+
+      <button onclick="markComplete()"
+        class="mt-4 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-xl">
+
+        Mark as Completed
+
+      </button>
+
+      <h2 id="lessonTitle"
+        class="text-3xl font-bold mt-6">
+
+        Lesson Title
+
+      </h2>
+      <div class="mb-4">
+
+  <span class="text-yellow-400 font-semibold">
+    Time Left:
+  </span>
+
+  <span id="timer"
+    class="text-red-400 font-bold">
+
+    30
+
+  </span>
+
+  sec
+
+</div>
+
+      <p class="text-slate-400 mt-2">
+
+        Learn step by step with TechUhat courses.
+
+      </p>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="bg-slate-900 p-5 rounded-2xl h-fit">
+
+      <h3 class="text-xl font-semibold mb-5">
+        Course Content
+      </h3>
+
+      <ul id="lessonList"
+        class="space-y-3">
+      </ul>
+
+    </div>
+
+  </div>
+
+  <!-- Quiz Section -->
+<!-- Quiz Section -->
+<div class="p-6 pt-0">
+
+  <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+
+    <h2 class="text-2xl font-bold mb-6">
+      Course Quiz
+    </h2>
+
+    <div id="quizContainer">
+
+      <h3 id="question"
+        class="text-xl font-semibold mb-6">
+      </h3>
+
+      <div id="answers"
+        class="space-y-3">
+      </div>
+
+      <p id="quizResult"
+        class="mt-6 text-lg font-semibold">
+      </p>
+
+      <button
+        id="nextBtn"
+        onclick="nextQuestion()"
+        class="hidden mt-6 bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-xl">
+
+        Next Question
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- Notes Section -->
+<div class="p-6 pt-0">
+
+  <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+
+    <h2 class="text-2xl font-bold mb-6">
+      My Notes 📝
+    </h2>
+
+    <textarea
+      id="notesInput"
+      placeholder="Write your notes here..."
+      class="w-full h-40 bg-slate-800 border border-slate-700 rounded-xl p-4 outline-none resize-none">
+    </textarea>
+
+    <button
+      onclick="saveNotes()"
+      class="mt-4 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-xl">
+
+      Save Notes
+
+    </button>
+
+  </div>
+
+</div>
+  <!-- Leaderboard -->
+  <div class="p-6 pt-0">
+
+    <div class="bg-slate-900 p-6 rounded-2xl border border-slate-700">
+
+      <h2 class="text-2xl font-bold mb-6">
+        Leaderboard 🏆
+      </h2>
+
+      <div id="leaderboardList"
+        class="space-y-3">
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // 🔙 Back
+    function goBack() {
+
+      window.location.href = "dashboard.html";
+
+    }
+
+    // 📚 Lessons
+    const courseLessons = {
+
+      "React Mastery": [
+        {
+          id: 1,
+          title: "React Intro",
+          video: "https://www.youtube.com/embed/dGcsHMXbSOA"
+        },
+        {
+          id: 2,
+          title: "React Components",
+          video: "https://www.youtube.com/embed/w7ejDZ8SWv8"
+        }
+      ],
+
+      "JavaScript Pro": [
+        {
+          id: 1,
+          title: "JavaScript Basics",
+          video: "https://www.youtube.com/embed/W6NZfCO5SIk"
+        },
+        {
+          id: 2,
+          title: "Functions & Loops",
+          video: "https://www.youtube.com/embed/PkZNo7MFNFg"
+        }
+      ],
+
+      "Python Basics": [
+        {
+          id: 1,
+          title: "Python Intro",
+          video: "https://www.youtube.com/embed/_uQrJ0TkZlc"
+        },
+        {
+          id: 2,
+          title: "Variables & Data Types",
+          video: "https://www.youtube.com/embed/kqtD5dpn9C8"
+        }
+      ],
+
+      "Node.js Backend": [
+        {
+          id: 1,
+          title: "Node.js Intro",
+          video: "https://www.youtube.com/embed/TlB_eWDSMt4"
+        },
+        {
+          id: 2,
+          title: "Express JS",
+          video: "https://www.youtube.com/embed/L72fhGm1tfE"
+        }
+      ],
+
+      "MongoDB Database": [
+        {
+          id: 1,
+          title: "MongoDB Intro",
+          video: "https://www.youtube.com/embed/ofme2o29ngU"
+        },
+        {
+          id: 2,
+          title: "CRUD Operations",
+          video: "https://www.youtube.com/embed/-56x56UppqQ"
+        }
+      ],
+
+      "HTML & CSS Bootcamp": [
+        {
+          id: 1,
+          title: "HTML Basics",
+          video: "https://www.youtube.com/embed/pQN-pnXPaVg"
+        },
+        {
+          id: 2,
+          title: "CSS Basics",
+          video: "https://www.youtube.com/embed/1PnVor36_40"
+        }
+      ],
+
+      "Tailwind CSS Mastery": [
+        {
+          id: 1,
+          title: "Tailwind Intro",
+          video: "https://www.youtube.com/embed/ft30zcMlFao"
+        },
+        {
+          id: 2,
+          title: "Responsive Design",
+          video: "https://www.youtube.com/embed/lCxcTsOHrjo"
+        }
+      ],
+
+      "Full Stack Web Development": [
+        {
+          id: 1,
+          title: "Frontend vs Backend",
+          video: "https://www.youtube.com/embed/nu_pCVPKzTk"
+        },
+        {
+          id: 2,
+          title: "Full Stack Project",
+          video: "https://www.youtube.com/embed/Ke90Tje7VS0"
+        }
+      ],
+
+      "Data Structures & Algorithms": [
+        {
+          id: 1,
+          title: "Arrays",
+          video: "https://www.youtube.com/embed/RBSGKlAvoiM"
+        },
+        {
+          id: 2,
+          title: "Linked Lists",
+          video: "https://www.youtube.com/embed/N6dOwBde7-M"
+        }
+      ]
+
+    };
+
+    // 📌 Selected Course
+    const selectedCourse =
+      localStorage.getItem("selectedCourse");
+
+    // 🏷 Title
+    document.getElementById("courseTitle")
+      .innerText = selectedCourse;
+
+    // 📚 Lessons
+    const lessons =
+      courseLessons[selectedCourse] || [];
+
+    // 📍 Elements
+    const lessonList =
+      document.getElementById("lessonList");
+
+    const lessonTitle =
+      document.getElementById("lessonTitle");
+
+    const videoPlayer =
+      document.getElementById("videoPlayer");
+
+    // ✅ Completed
+    let completed =
+      JSON.parse(localStorage.getItem("completedLessons")) || [];
+
+    let activeLesson = 1;
+
+    // 🎬 Load Lesson
+    function loadLesson(lesson) {
+
+      activeLesson = lesson.id;
+
+      lessonTitle.innerText = lesson.title;
+
+      videoPlayer.src = lesson.video;
+
+      localStorage.setItem(
+        "currentLesson",
+        lesson.id
+      );
+
+      renderLessons();
+    }
+
+    // 📌 Render Lessons
+    function renderLessons() {
+
+      lessonList.innerHTML = "";
+
+      lessons.forEach((lesson) => {
+
+        const li =
+          document.createElement("li");
+
+        let isDone =
+          completed.includes(lesson.id.toString());
+
+        li.innerHTML = `
+          ${isDone ? "✔️" : "▶"} Lesson ${lesson.id}: ${lesson.title}
+        `;
+
+        li.className = `
+          cursor-pointer p-3 rounded-xl transition
+          ${activeLesson === lesson.id
+            ? "bg-blue-600 text-white"
+            : "bg-slate-800 hover:bg-slate-700"}
+        `;
+
+        li.onclick = () => loadLesson(lesson);
+
+        lessonList.appendChild(li);
+
+      });
+    }
+
+    // ✅ Complete Lesson
+    function markComplete() {
+
+      let current =
+        localStorage.getItem("currentLesson");
+
+      if (!completed.includes(current)) {
+
+        completed.push(current);
+
+      }
+
+      localStorage.setItem(
+        "completedLessons",
+        JSON.stringify(completed)
+      );
+
+      let progress = Math.floor(
+        (completed.length / lessons.length) * 100
+      );
+
+      localStorage.setItem(
+        "progress",
+        progress
+      );
+
+      alert("Lesson Completed!");
+
+      renderLessons();
+    }
+
+    // 🚀 Default Load
+    if (lessons.length > 0) {
+
+      loadLesson(lessons[0]);
+
+    }
+
+    renderLessons();
+
+    // 📝 Course Wise Quiz
+    const courseQuizzes = {
+
+      "React Mastery": [
+        {
+          question: "React is mainly used for?",
+          answers: [
+            "Database",
+            "Building UI",
+            "Backend Server"
+          ],
+          correct: 1
+        },
+        {
+          question: "Which hook is used for state?",
+          answers: [
+            "useState",
+            "useFetch",
+            "useLoop"
+          ],
+          correct: 0
+        }
+      ],
+
+      "JavaScript Pro": [
+        {
+          question: "JavaScript runs in?",
+          answers: [
+            "Browser",
+            "Database",
+            "Compiler"
+          ],
+          correct: 0
+        },
+        {
+          question: "Which keyword declares variable?",
+          answers: [
+            "let",
+            "table",
+            "print"
+          ],
+          correct: 0
+        }
+      ],
+
+      "Python Basics": [
+        {
+          question: "Python is?",
+          answers: [
+            "Programming Language",
+            "Browser",
+            "Database"
+          ],
+          correct: 0
+        },
+        {
+          question: "Which symbol is comment?",
+          answers: [
+            "#",
+            "//",
+            "??"
+          ],
+          correct: 0
+        }
+      ],
+
+      "Node.js Backend": [
+        {
+          question: "Node.js is used for?",
+          answers: [
+            "Frontend",
+            "Backend",
+            "Design"
+          ],
+          correct: 1
+        },
+        {
+          question: "Popular Node framework?",
+          answers: [
+            "Express",
+            "Django",
+            "Laravel"
+          ],
+          correct: 0
+        }
+      ],
+
+      "MongoDB Database": [
+        {
+          question: "MongoDB is?",
+          answers: [
+            "SQL",
+            "NoSQL",
+            "Language"
+          ],
+          correct: 1
+        },
+        {
+          question: "MongoDB stores?",
+          answers: [
+            "Documents",
+            "Videos",
+            "Tables"
+          ],
+          correct: 0
+        }
+      ],
+
+      "HTML & CSS Bootcamp": [
+        {
+          question: "HTML stands for?",
+          answers: [
+            "Hyper Text Markup Language",
+            "High Text Language",
+            "Hyper Tool Main Language"
+          ],
+          correct: 0
+        },
+        {
+          question: "CSS is used for?",
+          answers: [
+            "Styling",
+            "Database",
+            "Backend"
+          ],
+          correct: 0
+        }
+      ],
+
+      "Tailwind CSS Mastery": [
+        {
+          question: "Tailwind is?",
+          answers: [
+            "CSS Framework",
+            "Database",
+            "Programming Language"
+          ],
+          correct: 0
+        },
+        {
+          question: "Tailwind uses?",
+          answers: [
+            "Utility Classes",
+            "Servers",
+            "Tables"
+          ],
+          correct: 0
+        }
+      ],
+
+      "Full Stack Web Development": [
+        {
+          question: "Full Stack means?",
+          answers: [
+            "Frontend + Backend",
+            "Only Frontend",
+            "Only Database"
+          ],
+          correct: 0
+        },
+        {
+          question: "React is?",
+          answers: [
+            "Frontend",
+            "Database",
+            "Server"
+          ],
+          correct: 0
+        }
+      ],
+
+      "Data Structures & Algorithms": [
+        {
+          question: "Array stores?",
+          answers: [
+            "Multiple Values",
+            "Videos",
+            "Servers"
+          ],
+          correct: 0
+        },
+        {
+          question: "Linked List uses?",
+          answers: [
+            "Nodes",
+            "Tables",
+            "Slides"
+          ],
+          correct: 0
+        }
+      ]
+
+    };
+
+    // 📌 Current Quiz
+    const quizQuestions =
+      courseQuizzes[selectedCourse] || [];
+
+    // 📍 Quiz Elements
+    const questionEl =
+      document.getElementById("question");
+
+    const answersEl =
+      document.getElementById("answers");
+
+    const resultEl =
+      document.getElementById("quizResult");
+
+    const nextBtn =
+      document.getElementById("nextBtn");
+
+    // 📊 Quiz State
+    let currentQuestion = 0;
+    let score = 0;
+    // ⏱ Quiz Timer
+let timeLeft = 30;
+
+const timerEl =
+  document.getElementById("timer");
+
+function startTimer() {
+
+  clearInterval(window.quizTimer);
+
+  timeLeft = 30;
+
+  timerEl.innerText = timeLeft;
+
+  window.quizTimer = setInterval(() => {
+
+    timeLeft--;
+
+    timerEl.innerText = timeLeft;
+
+    if (timeLeft <= 0) {
+
+      clearInterval(window.quizTimer);
+
+      finishQuiz();
+
+    }
+
+  }, 1000);
+
+}
+
+    // 🚀 Load Question
+    function loadQuestion() {
+    startTimer();
+      const q =
+        quizQuestions[currentQuestion];
+
+      questionEl.innerText =
+        q.question;
+
+      answersEl.innerHTML = "";
+
+      q.answers.forEach((answer, index) => {
+
+        answersEl.innerHTML += `
+
+          <button
+            onclick="checkQuizAnswer(${index})"
+            class="w-full bg-slate-800 hover:bg-slate-700 p-3 rounded-xl text-left">
+
+            ${answer}
+
+          </button>
+
+        `;
+      });
+
+      nextBtn.classList.add("hidden");
+    }
+
+    // ✅ Check Answer
+    function checkQuizAnswer(answerIndex) {
+
+      const q =
+        quizQuestions[currentQuestion];
+
+      if (answerIndex === q.correct) {
+
+        score++;
+
+        resultEl.innerText =
+          "✅ Correct!";
+
+        resultEl.className =
+          "mt-6 text-green-400 text-lg font-semibold";
+
+      } else {
+
+        resultEl.innerText =
+          "❌ Wrong Answer";
+
+        resultEl.className =
+          "mt-6 text-red-400 text-lg font-semibold";
+      }
+
+      nextBtn.classList.remove("hidden");
+    }
+    // 🏁 Finish Quiz
+function finishQuiz() {
+  clearInterval(window.quizTimer);
+
+  questionEl.innerText =
+    "Quiz Finished ⏱";
+
+  answersEl.innerHTML = `
+    <div class="text-2xl font-bold">
+      Your Score: ${score}/${quizQuestions.length}
+    </div>
+  `;
+
+  resultEl.innerText =
+    "Time Over!";
+
+  resultEl.className =
+    "mt-6 text-red-400 text-xl font-bold";
+
+  nextBtn.classList.add("hidden");
+}
+
+    // ▶ Next Question
+    function nextQuestion() {
+
+      currentQuestion++;
+
+      resultEl.innerText = "";
+
+      if (currentQuestion < quizQuestions.length) {
+
+        loadQuestion();
+
+      } else {
+      clearInterval(window.quizTimer);
+        questionEl.innerText =
+          "Quiz Completed 🎉";
+
+        answersEl.innerHTML = `
+          <div class="text-2xl font-bold">
+            Your Score: ${score}/${quizQuestions.length}
+          </div>
+        `;
+
+        nextBtn.classList.add("hidden");
+        // 💾 Save Score
+const leaderboard =
+  JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+leaderboard.push({
+  user: localStorage.getItem("userEmail"),
+  course: selectedCourse,
+  score: score
+});
+
+localStorage.setItem(
+  "leaderboard",
+  JSON.stringify(leaderboard)
+);
+
+renderLeaderboard();
+
+        if (score >= 1) {
+
+          resultEl.innerText =
+            "✅ You Passed!";
+
+          resultEl.className =
+            "mt-6 text-green-400 text-xl font-bold";
+
+        } else {
+
+          resultEl.innerText =
+            "❌ You Failed";
+
+          resultEl.className =
+            "mt-6 text-red-400 text-xl font-bold";
+        }
+      }
+    }
+
+    // 🚀 Start Quiz
+    loadQuestion();
+    // 🏆 Render Leaderboard
+function renderLeaderboard() {
+
+  const leaderboardList =
+    document.getElementById("leaderboardList");
+
+  const leaderboard =
+    JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+  leaderboardList.innerHTML = "";
+
+  leaderboard
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 5)
+    .forEach((item, index) => {
+
+      leaderboardList.innerHTML += `
+
+        <div class="bg-slate-800 p-4 rounded-xl flex justify-between items-center">
+
+          <div>
+
+            <h3 class="font-semibold">
+              ${index + 1}. ${item.user}
+            </h3>
+
+            <p class="text-sm text-slate-400">
+              ${item.course}
+            </p>
+
+          </div>
+
+          <div class="text-yellow-400 font-bold">
+            ${item.score} pts
+          </div>
+
+        </div>
+
+      `;
+    });
+}
+
+// 🚀 Initial Leaderboard
+renderLeaderboard();
+// 📝 Load Notes
+const savedNotes =
+  localStorage.getItem(
+    selectedCourse + "_notes"
+  );
+
+if (savedNotes) {
+
+  document.getElementById("notesInput")
+    .value = savedNotes;
+
+}
+
+// 💾 Save Notes
+function saveNotes() {
+
+  const notes =
+    document.getElementById("notesInput").value;
+
+  localStorage.setItem(
+    selectedCourse + "_notes",
+    notes
+  );
+
+  alert("Notes Saved ✅");
+}
+  </script>
+
+</body>
+</html>
